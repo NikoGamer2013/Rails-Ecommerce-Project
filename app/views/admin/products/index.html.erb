@@ -1,0 +1,45 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h1>Manage Products</h1>
+  <%= link_to "Add New Product", new_admin_product_path, class: "btn" %>
+</div>
+
+<div style="background-color: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden;">
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f8f9fa;">
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Product</th>
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Platform</th>
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Price</th>
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Stock</th>
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Condition</th>
+        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;">
+            <strong><%= product.title %></strong><br>
+            <small style="color: #666;"><%= product.category %></small>
+          </td>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;"><%= product.platform %></td>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;">$<%= sprintf("%.2f", product.price) %></td>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;"><%= product.stock %></td>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;">
+            <span style="background-color: <%= product.condition == 'New' ? '#28a745' : '#ffc107' %>; color: <%= product.condition == 'New' ? 'white' : 'black' %>; padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.8rem;">
+              <%= product.condition %>
+            </span>
+          </td>
+          <td style="padding: 1rem; border-bottom: 1px solid #dee2e6;">
+            <%= link_to "Edit", edit_admin_product_path(product), class: "btn", style: "padding: 0.25rem 0.5rem; font-size: 0.9rem; margin-right: 0.5rem;" %>
+            <%= link_to "Delete", admin_product_path(product), method: :delete, class: "btn btn-danger", style: "padding: 0.25rem 0.5rem; font-size: 0.9rem;", confirm: "Are you sure?" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div style="margin-top: 2rem;">
+  <%= link_to "← Back to Dashboard", admin_dashboard_path, style: "color: #007bff; text-decoration: none;" %>
+</div>

@@ -1,0 +1,58 @@
+<%= form_with model: [:admin, product], local: true do |f| %>
+  <% if product.errors.any? %>
+    <div style="background-color: #f8d7da; color: #721c24; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+      <h4>Please fix the following errors:</h4>
+      <ul>
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :title %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.text_area :description, rows: 4, required: true %>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+    <div class="form-group">
+      <%= f.label :price %>
+      <%= f.number_field :price, step: 0.01, min: 0, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :stock %>
+      <%= f.number_field :stock, min: 0, required: true %>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+    <div class="form-group">
+      <%= f.label :platform %>
+      <%= f.select :platform, options_for_select(Product::PLATFORMS.map { |p| [p, p] }, product.platform), { prompt: "Select Platform" }, { required: true } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :condition %>
+      <%= f.select :condition, options_for_select([['New', 'New'], ['Used', 'Used']], product.condition), { prompt: "Select Condition" }, { required: true } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :category %>
+      <%= f.select :category, options_for_select(Product::CATEGORIES.map { |c| [c, c] }, product.category), { prompt: "Select Category" }, { required: true } %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :image_url, "Image URL (optional)" %>
+    <%= f.url_field :image_url %>
+  </div>
+
+  <%= f.submit product.persisted? ? "Update Product" : "Create Product", class: "btn", style: "width: 100%;" %>
+<% end %>

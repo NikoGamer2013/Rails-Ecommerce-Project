@@ -1,0 +1,48 @@
+<h1>Admin Dashboard</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+  <div style="background-color: #007bff; color: white; padding: 2rem; border-radius: 8px; text-align: center;">
+    <h2 style="margin: 0 0 0.5rem 0; font-size: 2.5rem;"><%= @products_count %></h2>
+    <p style="margin: 0; font-size: 1.2rem;">Total Products</p>
+  </div>
+  
+  <div style="background-color: #28a745; color: white; padding: 2rem; border-radius: 8px; text-align: center;">
+    <h2 style="margin: 0 0 0.5rem 0; font-size: 2.5rem;"><%= @orders_count %></h2>
+    <p style="margin: 0; font-size: 1.2rem;">Total Orders</p>
+  </div>
+</div>
+
+<div style="margin-bottom: 2rem;">
+  <%= link_to "Manage Products", admin_products_path, class: "btn", style: "margin-right: 1rem;" %>
+  <%= link_to "View Storefront", root_path, class: "btn" %>
+</div>
+
+<div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+  <h3>Recent Orders</h3>
+  <% if @recent_orders.any? %>
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background-color: #f8f9fa;">
+          <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #dee2e6;">Order ID</th>
+          <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #dee2e6;">Customer</th>
+          <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #dee2e6;">Total</th>
+          <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #dee2e6;">Status</th>
+          <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid #dee2e6;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_orders.each do |order| %>
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">#<%= order.id %></td>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;"><%= order.customer.full_name %></td>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">$<%= sprintf("%.2f", order.total) %></td>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;"><%= order.status %></td>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;"><%= order.created_at.strftime("%b %d, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No orders yet.</p>
+  <% end %>
+</div>

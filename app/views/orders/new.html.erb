@@ -1,0 +1,91 @@
+<h1>Checkout</h1>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+  <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2>Shipping Information</h2>
+    
+    <%= form_with model: @customer, url: orders_path, local: true do |f| %>
+      <% if @customer.errors.any? %>
+        <div style="background-color: #f8d7da; color: #721c24; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+          <ul style="margin: 0;">
+            <% @customer.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <%= f.label :first_name %>
+          <%= f.text_field :first_name, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :last_name %>
+          <%= f.text_field :last_name, required: true %>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :email %>
+        <%= f.email_field :email, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :address %>
+        <%= f.text_area :address, rows: 2, required: true %>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <%= f.label :city %>
+          <%= f.text_field :city, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :province %>
+          <%= f.select :province, options_for_select([
+            ['Alberta', 'AB'], ['British Columbia', 'BC'], ['Manitoba', 'MB'],
+            ['New Brunswick', 'NB'], ['Newfoundland and Labrador', 'NL'],
+            ['Nova Scotia', 'NS'], ['Northwest Territories', 'NT'],
+            ['Nunavut', 'NU'], ['Ontario', 'ON'], ['Prince Edward Island', 'PE'],
+            ['Quebec', 'QC'], ['Saskatchewan', 'SK'], ['Yukon', 'YT']
+          ], @customer.province), { prompt: "Select Province" }, { required: true } %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :postal_code %>
+          <%= f.text_field :postal_code, placeholder: "A1A 1A1", required: true %>
+        </div>
+      </div>
+
+      <%= f.submit "Place Order", class: "btn", style: "width: 100%; font-size: 1.1rem; padding: 0.75rem;" %>
+    <% end %>
+  </div>
+
+  <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2>Order Summary</h2>
+    
+    <% @cart_items.each do |item| %>
+      <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+        <div>
+          <div><strong><%= item[:product].title %></strong></div>
+          <div style="color: #666; font-size: 0.9rem;">Qty: <%= item[:quantity] %> × $<%= sprintf("%.2f", item[:product].price) %></div>
+        </div>
+        <div><strong>$<%= sprintf("%.2f", item[:product].price * item[:quantity]) %></strong></div>
+      </div>
+    <% end %>
+    
+    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #333;">
+      <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold;">
+        <span>Subtotal:</span>
+        <span>$<%= sprintf("%.2f", @order.total) %></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 2rem;">
+    <%= link_to "Continue Shopping", root_path, class: "btn" %>
+  </div>
+</div>

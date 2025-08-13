@@ -1,0 +1,27 @@
+<div style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee; gap: 1rem;">
+  <% if item[:product].image_url.present? %>
+    <img src="<%= item[:product].image_url %>" alt="<%= item[:product].title %>" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;" onerror="this.style.display='none'">
+  <% end %>
+  
+  <div style="flex: 1;">
+    <h4 style="margin: 0 0 0.5rem 0;"><%= item[:product].title %></h4>
+    <div style="color: #666; margin-bottom: 0.5rem;">
+      <%= item[:product].platform %> | <%= item[:product].condition %>
+    </div>
+    <div style="font-weight: bold;">$<%= sprintf("%.2f", item[:product].price) %> each</div>
+  </div>
+  
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <%= form_with url: cart_update_path, method: :patch, local: true, style: "display: flex; align-items: center; gap: 0.5rem;" do |f| %>
+      <%= f.hidden_field :product_id, value: item[:product].id %>
+      <%= f.number_field :quantity, value: item[:quantity], min: 0, max: item[:product].stock, style: "width: 60px; padding: 0.25rem; border: 1px solid #ddd; border-radius: 4px;" %>
+      <%= f.submit "Update", class: "btn", style: "padding: 0.25rem 0.5rem; font-size: 0.9rem;" %>
+    <% end %>
+    
+    <%= link_to "Remove", remove_from_cart_path(item[:product].id), method: :delete, class: "btn btn-danger", style: "padding: 0.25rem 0.5rem; font-size: 0.9rem;" %>
+  </div>
+  
+  <div style="font-weight: bold; min-width: 100px; text-align: right;">
+    $<%= sprintf("%.2f", item[:product].price * item[:quantity]) %>
+  </div>
+</div>

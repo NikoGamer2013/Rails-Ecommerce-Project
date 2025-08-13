@@ -1,0 +1,22 @@
+<div style="margin-bottom: 2rem;">
+  <h1>Gaming Products</h1>
+  
+  <%= form_with url: root_path, method: :get, local: true, style: "display: flex; gap: 1rem; margin-bottom: 2rem;" do |f| %>
+    <%= f.text_field :search, placeholder: "Search products...", value: params[:search], style: "flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" %>
+    <%= f.select :category, options_for_select([['All Categories', '']] + @categories.map { |c| [c, c] }, params[:category]), {}, { style: "padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" } %>
+    <%= f.submit "Search", class: "btn" %>
+  <% end %>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+  <% @products.each do |product| %>
+    <%= render 'product_card', product: product %>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <div style="text-align: center; padding: 2rem; background-color: white; border-radius: 8px;">
+    <h3>No products found</h3>
+    <p>Try adjusting your search criteria.</p>
+  </div>
+<% end %>

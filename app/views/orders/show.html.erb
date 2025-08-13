@@ -1,0 +1,72 @@
+<div style="max-width: 800px; margin: 0 auto;">
+  <h1>Order Confirmation</h1>
+  
+  <div style="background-color: #d4edda; color: #155724; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <strong>Order #<%= @order.id %> has been placed successfully!</strong>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <h2>Order Details</h2>
+      <div style="margin-bottom: 1rem;">
+        <strong>Order ID:</strong> #<%= @order.id %>
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <strong>Status:</strong> <%= @order.status %>
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <strong>Order Date:</strong> <%= @order.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+      </div>
+    </div>
+
+    <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <h2>Shipping Address</h2>
+      <div><%= @order.customer.full_name %></div>
+      <div><%= @order.customer.address %></div>
+      <div><%= @order.customer.city %>, <%= @order.customer.province %> <%= @order.customer.postal_code %></div>
+    </div>
+  </div>
+
+  <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 2rem;">
+    <h2>Items Ordered</h2>
+    
+    <% @order.order_items.each do |item| %>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #eee;">
+        <div>
+          <div><strong><%= item.product.title %></strong></div>
+          <div style="color: #666; font-size: 0.9rem;"><%= item.product.platform %> | <%= item.product.condition %></div>
+          <div style="color: #666; font-size: 0.9rem;">Quantity: <%= item.quantity %></div>
+        </div>
+        <div>
+          <div>$<%= sprintf("%.2f", item.price_at_purchase) %> each</div>
+          <div><strong>$<%= sprintf("%.2f", item.total_price) %></strong></div>
+        </div>
+      </div>
+    <% end %>
+    
+    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #333;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+        <span>Subtotal:</span>
+        <span>$<%= sprintf("%.2f", @order.subtotal) %></span>
+      </div>
+      <% if @order.pst > 0 %>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #666;">
+          <span>PST (<%= @order.customer.province %>):</span>
+          <span>$<%= sprintf("%.2f", @order.pst) %></span>
+        </div>
+      <% end %>
+      <% if @order.gst > 0 %>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #666;">
+          <span>GST:</span>
+          <span>$<%= sprintf("%.2f", @order.gst) %></span>
+        </div>
+      <% end %>
+      <% if @order.hst > 0 %>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #666;">
+          <span>HST (<%= @order.customer.province %>):</span>
+          <span>$<%= sprintf("%.2f", @order.hst) %></span>
+        </div>
+      <% end %>
+      <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; padding-top: 0.5rem; border-top: 1px solid #ddd;">
+        <span>Total:</span>
+        <span>$## Views

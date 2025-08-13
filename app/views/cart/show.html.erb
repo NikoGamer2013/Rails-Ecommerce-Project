@@ -1,0 +1,30 @@
+<h1>Shopping Cart</h1>
+
+<% if @cart_items.any? %>
+  <div style="background-color: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <% @cart_items.each do |item| %>
+      <%= render 'cart_item', item: item %>
+    <% end %>
+    
+    <div style="border-top: 2px solid #eee; margin-top: 2rem; padding-top: 1rem;">
+      <div style="text-align: right; font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">
+        Total: $<%= sprintf("%.2f", @cart_total) %>
+      </div>
+      
+      <div style="text-align: right;">
+        <%= link_to "Clear Cart", clear_cart_path, method: :delete, class: "btn btn-danger", style: "margin-right: 1rem;", confirm: "Are you sure?" %>
+        <% if current_user %>
+          <%= link_to "Proceed to Checkout", new_order_path, class: "btn", style: "font-size: 1.1rem; padding: 0.75rem 1.5rem;" %>
+        <% else %>
+          <%= link_to "Login to Checkout", new_session_path, class: "btn", style: "font-size: 1.1rem; padding: 0.75rem 1.5rem;" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <div style="text-align: center; background-color: white; padding: 3rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h2>Your cart is empty</h2>
+    <p>Add some products to get started!</p>
+    <%= link_to "Browse Products", root_path, class: "btn" %>
+  </div>
+<% end %>
